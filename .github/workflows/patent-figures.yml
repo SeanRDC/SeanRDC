@@ -1,0 +1,27 @@
+name: Redraw patent figures
+
+on:
+  schedule:
+    - cron: "0 16 * * *" # daily, midnight in the Philippines (UTC+8)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-patent.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit if the figures changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add assets/patent
+          git diff --cached --quiet || (git commit -m "Redraw FIG. 2 and FIG. 3" && git push)
