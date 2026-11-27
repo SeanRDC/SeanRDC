@@ -11,9 +11,9 @@
   </style>
   <defs></defs>
 
-  <rect width="1000" height="64" rx="6" fill="#173a6b"/>
+  <rect x="4" y="4" width="992" height="56" rx="5" fill="#173a6b"/>
   <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#ffffff" opacity=".07"/></pattern>
-  <rect width="1000" height="64" rx="6" fill="url(#dots)"/>
+  <rect x="4" y="4" width="992" height="56" rx="5" fill="url(#dots)"/>
   <text class="lab" x="44" y="40"><tspan class="inid">(74)</tspan> Correspondence</text>
   <text class="sub" x="956" y="40" text-anchor="end">contact the inventor</text>
 </svg>

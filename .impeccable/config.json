@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          ".readme-pitch/round-2.html"
+        ],
+        "createdAt": "2026-11-27T17:41:04.180Z",
+        "reason": "Claude triage: tight leading is only on large display headlines (jeepney name 0.95, capiz name 1.0); body text uses 1.4-1.6"
+      }
+    ]
+  }
+}

@@ -18,9 +18,9 @@
   </style>
   <defs></defs>
 
-  <rect width="1000" height="566" rx="6" fill="#173a6b"/>
+  <rect x="4" y="4" width="992" height="558" rx="5" fill="#173a6b"/>
   <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#ffffff" opacity=".07"/></pattern>
-  <rect width="1000" height="566" rx="6" fill="url(#dots)"/>
+  <rect x="4" y="4" width="992" height="558" rx="5" fill="url(#dots)"/>
   <text class="lab" x="44" y="46">What is claimed is:</text>
   <line x1="44" x2="956" y1="62" y2="62" stroke="#4f6f9c" stroke-width="1"/>
   <g class="in" style="--d:0.15s">

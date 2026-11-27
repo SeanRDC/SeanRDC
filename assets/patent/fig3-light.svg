@@ -31,7 +31,7 @@
     <pattern id="l2" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.2" stroke="#1c2a44" stroke-width="1.1"/></pattern>
     <pattern id="l3" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#1c2a44" stroke-width="1.1"/><line x1="0" y1="0" x2="4" y2="0" stroke="#1c2a44" stroke-width="1.1"/></pattern></defs>
 
-  <rect width="1000" height="352" rx="6" fill="#eef1f3"/>
+  <rect x="4" y="4" width="992" height="344" rx="5" fill="#eef1f3"/>
   
   <text class="cap" x="44" y="52">FIG. 3</text>
   <text class="sub" x="956" y="50" text-anchor="end">Contribution record, past 12 months</text>

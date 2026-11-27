@@ -18,7 +18,7 @@
   </style>
   <defs></defs>
 
-  <rect width="1000" height="566" rx="6" fill="#eef1f3"/>
+  <rect x="4" y="4" width="992" height="558" rx="5" fill="#eef1f3"/>
   
   <text class="lab" x="44" y="46">What is claimed is:</text>
   <line x1="44" x2="956" y1="62" y2="62" stroke="#b9c1cc" stroke-width="1"/>

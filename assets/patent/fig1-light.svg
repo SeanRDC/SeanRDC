@@ -22,7 +22,7 @@
     <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1c2a44" stroke-width="1"/></pattern>
     <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="none" stroke="#1c2a44" stroke-width="1.4"/></marker></defs>
 
-  <rect width="760" height="440" rx="6" fill="#eef1f3"/>
+  <rect x="3.04" y="3.04" width="753.92" height="433.92" rx="5" fill="#eef1f3"/>
   
   <g transform="translate(0 6)">
   <rect class="ln" pathLength="1" x="290" y="150" width="180" height="120" style="--d:0s"/>

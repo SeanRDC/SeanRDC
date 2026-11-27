@@ -232,7 +232,7 @@ function exhibit(t, i, png) {
   const [, name] = EXHIBITS[i];
   const W = 240, H = 300;
   return {
-    W, H,
+    W, H, span: 1 / 6,
     label: `Exhibit ${i + 1}: ${name}`,
     css: `
       .ex{font-family:${MONO};font-size:17px;font-weight:700;fill:${t.ink}}
@@ -245,6 +245,34 @@ function exhibit(t, i, png) {
   <line x1="30" x2="${W - 30}" y1="214" y2="214" stroke="${t.rule}" stroke-width="1"/>
   <text class="ex" x="${W / 2}" y="244" text-anchor="middle">EX. ${i + 1}</text>
   <text class="nm" x="${W / 2}" y="268" text-anchor="middle">${esc(name)}</text>`,
+  };
+}
+
+// ---------- correspondence (one card per link, five across; the links live in README.md) ----------
+export const CONTACTS = [
+  ["LinkedIn", "in/sean-rhani-dela-cruz"],
+  ["CodePen", "SEAN-RHANI-DELA-CRUZ"],
+  ["Facebook", "SrJarin.DelaCruz"],
+  ["Email", "send a message"],
+  ["Credly", "all badges"],
+];
+
+function contact(t, i) {
+  const [name, handle] = CONTACTS[i];
+  const W = 200, H = 84;
+  return {
+    W, H, span: 1 / 5,
+    label: `${name}: ${handle}`,
+    css: `
+      .k{font-family:${MONO};font-size:13px;fill:${t.faint}}
+      .n{font-family:${MONO};font-size:18px;font-weight:700;fill:${t.ink}}
+      .h{font-family:${MONO};font-size:11px;fill:${t.mark}}`,
+    body: `
+  <rect width="${W}" height="${H}" rx="6" fill="${t.paper}"/>
+  ${texture(t, W, H)}
+  <text class="k" x="20" y="34">(${String.fromCharCode(97 + i)})</text>
+  <text class="n" x="48" y="34">${esc(name)}</text>
+  <text class="h" x="20" y="60">${esc(handle)} ↗</text>`,
   };
 }
 
@@ -410,7 +438,13 @@ async function fontFaces(family, axes, text) {
 const textOf = (svg) =>
   [...svg.matchAll(/>([^<>]+)</g)].map((m) => m[1].replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")).join("");
 
-function wrap({ W, H, label, css, defs = "", body }, fonts) {
+// Every sheet is inset by the same fraction of the README width (0.4% per side),
+// so full-width sheets, 1/6-width exhibit cards and 1/5-width contact cards line
+// up on the same edges and leave equal gaps when they sit side by side.
+const INSET = 0.004;
+function wrap({ W, H, label, css, defs = "", body, span = 1 }, fonts) {
+  const m = +(INSET * W / span).toFixed(2);
+  body = body.replaceAll(`<rect width="${W}" height="${H}" rx="6"`, `<rect x="${m}" y="${m}" width="${W - 2 * m}" height="${H - 2 * m}" rx="5"`);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label).replace(/"/g, "&quot;")}">
   <title>${esc(label)}</title>
   <style>
@@ -433,6 +467,8 @@ for (const [i, [file]] of EXHIBITS.entries()) {
   const png = await readFile(new URL(`badges/${file}`, OUT));
   for (const [name, t] of Object.entries(THEMES)) parts.push([`exhibit-${i + 1}-${name}.svg`, exhibit(t, i, png)]);
 }
+for (const [i] of CONTACTS.entries())
+  for (const [name, t] of Object.entries(THEMES)) parts.push([`contact-${i + 1}-${name}.svg`, contact(t, i)]);
 // Live data: if GitHub is unreachable, keep the last committed figures.
 try {
   const [langs, cal] = await Promise.all([getLanguages(), getCalendar()]);

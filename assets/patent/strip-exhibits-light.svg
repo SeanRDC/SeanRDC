@@ -11,7 +11,7 @@
   </style>
   <defs></defs>
 
-  <rect width="1000" height="64" rx="6" fill="#eef1f3"/>
+  <rect x="4" y="4" width="992" height="56" rx="5" fill="#eef1f3"/>
   
   <text class="lab" x="44" y="40">Exhibits (24)</text>
   <text class="sub" x="956" y="40" text-anchor="end">verified, 12 of 12</text>

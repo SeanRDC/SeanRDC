@@ -17,7 +17,7 @@
   </style>
   <defs></defs>
 
-  <rect width="1000" height="520" rx="6" fill="#eef1f3"/>
+  <rect x="4" y="4" width="992" height="512" rx="5" fill="#eef1f3"/>
   
   <g class="mono">
     <text x="44" y="52"><tspan fill="#56606f">(12)</tspan> <tspan class="b">Patent Application Publication</tspan></text>
